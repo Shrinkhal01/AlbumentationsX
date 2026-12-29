@@ -141,6 +141,11 @@ def test_glass_blur_rejects_zero_sigma_at_construction() -> None:
         A.GlassBlur(sigma=0)
 
 
+def test_zoom_blur_rejects_zero_step_at_construction() -> None:
+    with pytest.raises(ValueError, match="step_factor_range"):
+        A.ZoomBlur(step_factor_range=(0, 0))
+
+
 @pytest.mark.parametrize("dtype", [np.uint8, np.float16, np.float32])
 @pytest.mark.parametrize("mode", ["fast", "exact"])
 def test_glass_blur_compose_preserves_singleton_channel(dtype: np.dtype, mode: str) -> None:
